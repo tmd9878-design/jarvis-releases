@@ -5,11 +5,11 @@
 이 저장소는 JARVIS 데스크톱 하이브리드의 **배포용 공식 릴리스**입니다.
 설치 파일(`JARVIS_dist_vX.Y.Z.zip`)과 자동 업데이트 정보(`latest.json`)만 올라갑니다.
 
-## 최신 버전: v1.5.9
+## 최신 버전: v1.5.10
 
 ### 설치 방법
-1. 오른쪽 **Releases**에서 최신 `v1.5.9`를 엽니다.
-2. `JARVIS_dist_v1.5.9.zip`을 내려받아 압축을 풉니다.
+1. 오른쪽 **Releases**에서 최신 `v1.5.10`을 엽니다.
+2. `JARVIS_dist_v1.5.10.zip`을 내려받아 압축을 풉니다.
 3. 압축을 푼 폴더 안의 `원클릭_통합설치.bat`을 실행합니다.
 4. 화면에 나오는 안내를 그대로 따라가면 설치가 끝납니다.
    - `uv`, `Node.js`, `claude.cmd` 등 실행에 필요한 도구는 설치 과정에서 자동으로 준비됩니다.
@@ -28,18 +28,17 @@
 - 업데이트해도 `data` · `outputs` · `logs` · 설정 · 기억 · 음성 파일은 그대로 보존됩니다.
 - 업데이트 확인은 이 저장소의 공개된 `latest.json`만 읽으며, 로그인 없이 동작합니다.
 
-### v1.5.9 변경 사항
-- 마이크 인식 수리 — 감지 민감도에 맞춰 최소 발화 피크를 자동 조정(`0.032` → `0.025` 유지 · `0.024` → `0.0204` · `0.018` → `0.0153`)해 작은 목소리도 Whisper까지 전달됩니다
-- 마이크 열기 폴백 — 16kHz 모노가 거부되면 장치 기본 샘플레이트(48kHz · 44.1kHz)와 스테레오로 자동 재시도 후 16kHz 모노 30ms 프레임으로 변환(스테레오는 평균 다운믹스) · 선택한 마이크가 안 열리면 시스템 기본 마이크로 폴백하고, 실패 시 실제 오류와 한국어 원인 안내를 표시
-- 마이크 끊김 자동 재연결 — 연속 읽기 실패를 감지해 1→2→4→5초 간격으로 다시 연결하고 끊김·재연결 상태를 안내
-- 설정 창 마이크 장치 드롭다운 · `[새로고침]` · `[마이크 테스트]` 2.5초 레벨 미터(RMS·최대 피크와 현재 감지 민감도 기준선·최소 피크 마커 표시) 추가 · 감지 민감도 슬라이더를 끌 때 설정 창이 함께 움직이던 문제(`easy_drag`) 수정 — 상단 헤더만 드래그
-- 검색 엔진은 Exa · Tavily 두 가지만 사용 — 예전 검색 도구 관련 메뉴·설정·안내를 앱·설치기·사용설명서에서 제거(예전 설정에 남아 있던 옛 검색 도구 값은 조용히 무시)
-- 중복 실행 시 숨겨진 기존 JARVIS 창을 띄워 주고, 멈춘 인스턴스는 `JARVIS_종료.bat` 안내를 표시 · 앱·게임 실행 시 작업 폴더(`cwd` · `lpDirectory`)를 실행 파일 폴더로 지정
+### v1.5.10 변경 사항
+- 무료 AI 5단 자동 폴백 — FreeLLMAPI(로컬 127.0.0.1:31415) → NVIDIA NIM → Groq → Google Gemini → OpenRouter(:free 전용 · 유료 차단) → Cloudflare Workers AI 순서로 자동 폴백 · 제공자별 독립 30초 쿨다운 · 키가 없는 제공자는 0ms 즉시 스킵 · Cloudflare 는 API 토큰+계정 ID 모두 필요(계정 ID가 비면 0회 호출 후 안내)
+- 살아 있는 모델로 갱신 — NVIDIA `z-ai/glm-5.3-flash` → `qwen/qwen4-35b-a3b` → `nvidia/nemotron-3.5-lightning-30b-a3b` · Groq `/models` 동적 발견 + 안전 폴백 3종(`openai/gpt-oss-120b` · `qwen/qwen3.8-27b` · `openai/gpt-oss-20b`) · Gemini `gemini-flash-lite-latest` → `gemini-flash-latest` · OpenRouter `:free` 모델만 최대 3개 · Cloudflare `@cf/meta/llama-3.3-70b-instruct-fp8-fast` → `@cf/qwen/qwen2.5-coder-32b-instruct` (죽은 404 모델 제외 · 옛 기본 체인 자동 이관)
+- 정직한 한도/실패 안내 — "지금 무료 AI 한도(429)에 걸렸어요 (FreeLLMAPI · NVIDIA NIM). 잠시 뒤 다시 말 걸어 주세요~" 처럼 실제로 실패한 제공자 이름을 표시 · 백업 키가 하나도 없으면 "설정 → 무료 AI 백업 키를 넣으면 끊김이 훨씬 줄어요." 안내 · 모든 외부 요청에 브라우저형 User-Agent 고정(Groq Cloudflare Error 1010 해결)
+- 설정 창 '🛰 무료 AI 백업 키 (자동 5단 폴백)' 카드 — NVIDIA · Groq · Google Gemini · OpenRouter · Cloudflare(토큰 + Account ID) 마스킹 입력 · `[연결 확인]`(ok/401/404/429/timeout/missing_account_id + 동작 모델명) · 무료 발급 링크 버튼 · reasoning_content 는 content 가 빈 경우만 결론 한 줄 안전 추출
+- v1.5.9 수리 전부 유지
 
 ### 파일 안내
 | 파일 | 설명 |
 |---|---|
-| `JARVIS_dist_v1.5.9.zip` | 배포용 설치 파일 (압축 해제 후 원클릭 설치) |
+| `JARVIS_dist_v1.5.10.zip` | 배포용 설치 파일 (압축 해제 후 원클릭 설치) |
 | `latest.json` | 자동 업데이트가 읽는 최신 버전 정보 (버전 · 파일명 · SHA-256 · 크기) |
 
 ---
