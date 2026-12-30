@@ -5,11 +5,11 @@
 이 저장소는 JARVIS 데스크톱 하이브리드의 **배포용 공식 릴리스**입니다.
 설치 파일(`JARVIS_dist_vX.Y.Z.zip`)과 자동 업데이트 정보(`latest.json`)만 올라갑니다.
 
-## 최신 버전: v1.5.10
+## 최신 버전: v1.5.11
 
 ### 설치 방법
-1. 오른쪽 **Releases**에서 최신 `v1.5.10`을 엽니다.
-2. `JARVIS_dist_v1.5.10.zip`을 내려받아 압축을 풉니다.
+1. 오른쪽 **Releases**에서 최신 `v1.5.11`을 엽니다.
+2. `JARVIS_dist_v1.5.11.zip`을 내려받아 압축을 풉니다.
 3. 압축을 푼 폴더 안의 `원클릭_통합설치.bat`을 실행합니다.
 4. 화면에 나오는 안내를 그대로 따라가면 설치가 끝납니다.
    - `uv`, `Node.js`, `claude.cmd` 등 실행에 필요한 도구는 설치 과정에서 자동으로 준비됩니다.
@@ -28,17 +28,16 @@
 - 업데이트해도 `data` · `outputs` · `logs` · 설정 · 기억 · 음성 파일은 그대로 보존됩니다.
 - 업데이트 확인은 이 저장소의 공개된 `latest.json`만 읽으며, 로그인 없이 동작합니다.
 
-### v1.5.10 변경 사항
-- 무료 AI 5단 자동 폴백 — FreeLLMAPI(로컬 127.0.0.1:31415) → NVIDIA NIM → Groq → Google Gemini → OpenRouter(:free 전용 · 유료 차단) → Cloudflare Workers AI 순서로 자동 폴백 · 제공자별 독립 30초 쿨다운 · 키가 없는 제공자는 0ms 즉시 스킵 · Cloudflare 는 API 토큰+계정 ID 모두 필요(계정 ID가 비면 0회 호출 후 안내)
-- 살아 있는 모델로 갱신 — NVIDIA `z-ai/glm-5.3-flash` → `qwen/qwen4-35b-a3b` → `nvidia/nemotron-3.5-lightning-30b-a3b` · Groq `/models` 동적 발견 + 안전 폴백 3종(`openai/gpt-oss-120b` · `qwen/qwen3.8-27b` · `openai/gpt-oss-20b`) · Gemini `gemini-flash-lite-latest` → `gemini-flash-latest` · OpenRouter `:free` 모델만 최대 3개 · Cloudflare `@cf/meta/llama-3.3-70b-instruct-fp8-fast` → `@cf/qwen/qwen2.5-coder-32b-instruct` (죽은 404 모델 제외 · 옛 기본 체인 자동 이관)
-- 정직한 한도/실패 안내 — "지금 무료 AI 한도(429)에 걸렸어요 (FreeLLMAPI · NVIDIA NIM). 잠시 뒤 다시 말 걸어 주세요~" 처럼 실제로 실패한 제공자 이름을 표시 · 백업 키가 하나도 없으면 "설정 → 무료 AI 백업 키를 넣으면 끊김이 훨씬 줄어요." 안내 · 모든 외부 요청에 브라우저형 User-Agent 고정(Groq Cloudflare Error 1010 해결)
-- 설정 창 '🛰 무료 AI 백업 키 (자동 5단 폴백)' 카드 — NVIDIA · Groq · Google Gemini · OpenRouter · Cloudflare(토큰 + Account ID) 마스킹 입력 · `[연결 확인]`(ok/401/404/429/timeout/missing_account_id + 동작 모델명) · 무료 발급 링크 버튼 · reasoning_content 는 content 가 빈 경우만 결론 한 줄 안전 추출
-- v1.5.9 수리 전부 유지
+### v1.5.11 변경 사항
+- 검은 미니 명령창 자동 노출 완전 차단 — `hide_bar_on_start=True`(기본 ON · 배경화면 6시 바 전용)이면 자동 업데이트 질문 · 음성 타임아웃/거부/오류/완료 · 중복 실행(`POST /show`) 어느 경로에서도 `root.deiconify()` 0회로 숨김 유지 · 안내는 TTS 음성 질문 · 상태 브리지(배경화면 6시 바/HUD) · Windows 토스트(가능 시 1줄) · 설정 창 상단 배너(`data/update_state.json` · 4초 폴링)로만
+- 무료 AI 지연·404 보강 — Groq·NVIDIA 최소 타임아웃 20→40초 · 모델 목록 조회 최대 20초 · 타임아웃 시 같은 제공자 재시도 즉시 중단(2~3분 대기 방지) · OpenRouter `:free` 안전 폴백(z-ai/glm-5.3:free · nvidia/nemotron-3.5-lightning:free · google/gemma-4-26b-a4b-it:free) · 설정 [연결 확인]도 동일 폴백 · 유료 슬러그 계속 차단(0원)
+- Ponytail·Karpathy 작업 원칙 1~2줄을 코드·PC 작업 지침(`claude_brain.py` · `claude_session_manager.py` · `intent_expander.py`)에만 추가 — 기존 코드·도구 먼저 재사용 · 최소 변경 · 추측·과장 없이 확인한 것만 간결히 보고 · 일상 대화 톤 유지 · `ollama_client.py` 안전 비활성 스텁 유지 · 신규 테스트 `tests/test_v1511_hide_bar_update.py`
+- v1.5.10 수리 전부 유지
 
 ### 파일 안내
 | 파일 | 설명 |
 |---|---|
-| `JARVIS_dist_v1.5.10.zip` | 배포용 설치 파일 (압축 해제 후 원클릭 설치) |
+| `JARVIS_dist_v1.5.11.zip` | 배포용 설치 파일 (압축 해제 후 원클릭 설치) |
 | `latest.json` | 자동 업데이트가 읽는 최신 버전 정보 (버전 · 파일명 · SHA-256 · 크기) |
 
 ---
