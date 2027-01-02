@@ -6,14 +6,14 @@
 v2.0부터 개인용/배포용 구분 없이 **단일 통합본 하나**로 배포합니다.
 설치 파일(`JARVIS_unified_vX.Y.zip`)과 자동 업데이트 정보(`latest.json`)만 올라갑니다.
 
-## 최신 버전: v2.1.16 (Firecrawl 무료·로컬 전환 · Browser-Use 선택 MCP)
+## 최신 버전: v2.1.17 (자동 업데이트 자기인식 · 질문 인식 확장 · "제비스" 호출어)
 
-> ※ **v2.1.1 이상 → v2.1.16 자동 업데이트 정상**: 앱의 자동 업데이트(감지 → 다운로드 → SHA-256 검증 → 스테이징 → 적용 → 실패 시 롤백)로 v2.1.16까지 끝까지 진행됩니다.
+> ※ **v2.1.1 이상 → v2.1.17 자동 업데이트 정상**: 앱의 자동 업데이트(감지 → 다운로드 → SHA-256 검증 → 스테이징 → 적용 → 실패 시 롤백)로 v2.1.17까지 끝까지 진행됩니다.
 > **v1.5.x(개인용·배포용)** 는 이 릴리스의 **`bridge`** 매니페스트로 **단일 통합본**으로 1회 이사합니다(`data/` · 설정 · 기억 · 음성 무손실 보존 · 원본 유지 · `data/migration_v2.json` 1회 기록).
 
 ### 설치 방법
-1. 오른쪽 **Releases**에서 최신 `v2.1.16`을 엽니다.
-2. `JARVIS_unified_v2.1.16.zip`을 내려받아 압축을 풉니다.
+1. 오른쪽 **Releases**에서 최신 `v2.1.17`을 엽니다.
+2. `JARVIS_unified_v2.1.17.zip`을 내려받아 압축을 풉니다.
 3. 압축을 푼 폴더 안의 `원클릭_통합설치.bat`을 실행합니다.
 4. 화면에 나오는 안내를 그대로 따라가면 설치가 끝납니다.
    - `uv`, `Node.js`, `claude.cmd` 등 실행에 필요한 도구는 설치 과정에서 자동으로 준비됩니다.
@@ -23,7 +23,7 @@ v2.0부터 개인용/배포용 구분 없이 **단일 통합본 하나**로 배�
 > 압축을 풀 때 경로에 한글이 섞이지 않은 곳(예: `C:\JARVIS`)을 권장합니다.
 
 ### 예전 버전(v1.5.x · v2.1.1)에서 오시는 분들
-- **v2.1.1 이상 통합본**은 앱의 자동 업데이트로 v2.1.16까지 정상 적용됩니다(감지 → 다운로드 → SHA-256 검증 → 스테이징 → 적용 → 롤백).
+- **v2.1.1 이상 통합본**은 앱의 자동 업데이트로 v2.1.17까지 정상 적용됩니다(감지 → 다운로드 → SHA-256 검증 → 스테이징 → 적용 → 롤백).
 - **v1.5.x(개인용·배포용)** 에서 업데이트하면 단일 통합본으로 **한 번만** 이사합니다.
   기존 설치 폴더의 `data` · `pc_index.db` · `learned_commands.json` · DPAPI 금고 · 설정 · 고정 음원을 **무손실로 복사**합니다(원본 유지 · `data/migration_v2.json` 1회 기록).
 
@@ -38,19 +38,20 @@ v2.0부터 개인용/배포용 구분 없이 **단일 통합본 하나**로 배�
 - 업데이트해도 `data` · `outputs` · `logs` · 설정 · 기억 · 음성 파일은 그대로 보존됩니다.
 - 업데이트 확인은 이 저장소의 공개된 `latest.json`만 읽으며, 로그인 없이 동작합니다.
 
-### v2.1.16 변경 사항
-- **🔥 Firecrawl 무료·로컬 전환** — Firecrawl 을 유료 전용 키에서 **무료 한도 키**(`FREE_QUOTA_SEARCH_KEYS = exa·tavily·firecrawl` · 월 1,000크레딧 무료)로 이동했습니다. 설정 카드 태그는 `Firecrawl (선택 · 월 1,000크레딧 무료 / 키 없음·로컬 지원)`, 배지는 `Firecrawl (선택 · 월 1,000크레딧 무료)`입니다. 키가 없어도 ① **로컬 무료 서버**(`FIRECRAWL_API_URL` 우선 · 없으면 `127.0.0.1:3002` 자동 감지) ② **원격 키 없는 무료 MCP**(`https://mcp.firecrawl.dev/v2/mcp` · scrape/search/parse · 요청 제한 있음 · `JARVIS_FIRECRAWL_MCP_FREE=1` opt-in)로 검색하고, `FIRECRAWL_API_KEY` 가 있으면 공식 `https://api.firecrawl.dev/v2/search` 로 검색합니다
-- **🔑 설정창 Firecrawl API Key 입력·삭제·무료 발급 버튼** — 키는 `data/config.json` 과 `~/.aigroup_search.env` 에 공유 저장(•••• 마스킹) · `app/core/key_auto_link.py` 가 `~/.aigroup_free.env` 의 `FIRECRAWL_API_KEY`(`fc-` 접두사)도 자동 인식
-- **🤖 Browser-Use MCP 선택 연동** — `install_claude_plugins.py` 에 `browser-use` 를 `optional=True` · `default_install=False` · `requires=('uvx',)` 로 등록 · 공식 명령 `claude mcp add --scope user browser-use -- uvx --from browser-use==1.0.12 browser-use --cli-mcp` · `uv/uvx` 없는 PC 는 자동 건너뜀 · 클라우드 유료 키(`BROWSER_USE_API_KEY`) 불필요 · 로컬 Chrome 연결(`chrome://inspect/#remote-debugging`) 안내만 표시 · 플러그인 29종(기본 22 + 선택/제외 7) · 배선 감사 등록 46 · 배선 46 · 미배선 0
-- **🧷 무변경 보존** — HUD · 미니 구체 · 디자인 · 유튜브 뮤직 · 목소리 4번 · 듀얼 모니터 · 속도/AGC 수리는 v2.1.15 대비 버전 문자열 외 무변경
-- **버전 2.1.16 통일** — `edition.json` · `jarvis_config.py` · `app/config.py` · `hud_data.py` · `hud_overlay.py` · `hud_web/*` · `settings_web/*` · README · 사용설명서 · 설치기(UTF-8 BOM + CRLF + PowerShell 파서 0 error)
-- **검증** — 소스·ZIP 압축 해제본 unittest 1,286개 OK(skipped 14) · pyflakes F821 0 · PowerShell 파서 0 error(4/4) · Playwright Chromium 캡처 2종 · v2.1.15 자동 업데이터 스테이징 E2E PASS · ZIP testzip() None · 217개 엔트리
-- **Windows 11 실기기 확인 필요** — 실제 Windows WebView2 렌더링 · MCP 실등록(uv/uvx 설치 환경) · Firecrawl 라이브 통신 · PowerShell 설치기 실기 실행
+### v2.1.17 변경 사항
+- **🔄 자동 업데이트 자기인식** — 대화 시스템 프롬프트(`chat_brain._BASE_SYSTEM`)에 현재 버전(`jarvis_config.VERSION` 동적 주입 = v2.1.17)과 공개 GitHub Releases 기반 0원 자동 업데이트(`data`·기억·사용자 음성·로그 100% 보존)를 명시했습니다. 이제 `"너 자동 업데이트 돼?"` 같은 질문에 `"자동 업데이트 기능이 없어요"`라고 답하지 않고 지원된다고 안내하며, `"업데이트 확인해줘"` 또는 `설정 → 기본 설정 → 자동 업데이트`에서 확인할 수 있다고 답합니다
+- **🗣️ 업데이트·버전 질문 인식 확장(AI 호출 0회)** — `update_prompt.is_direct_update_request` 가 `"너 자동 업데이트 돼?"` · `"자동 업데이트 가능해?"` · `"자동 업데이트 되니?"` · `"업데이트 가능해?"` · `"자비스 자동 업데이트 돼?"` · `"너 업데이트 할 수 있어?"` · `"최신 버전이야?"` · `"최신 버전 확인해줘"` · `"새 버전 나왔어?"` · `"업데이트 확인 좀"` · `"지금 버전 뭐야?"` · `"너 몇 버전이야?"` 를 즉시 업데이트 확인으로 처리 · `"롤 업데이트 언제야"` · `"윈도우 업데이트 꺼줘"` · `"그래픽 드라이버 업데이트"` · `"메이플 업데이트 패치노트"` 같은 다른 앱·게임·OS 업데이트는 고유대상 키워드 가드(`_OTHER_UPDATE_TARGET_RX`)로 오인식하지 않음
+- **✅ 최신 버전 안내 문구** — 수동 확인(`manual=True`) 결과가 최신(`up_to_date`)이면 `"현재 v2.1.17 최신 버전이에요. 자동 업데이트 켜져 있어서 새 버전 나오면 알려드릴게요."` 라고 현재 버전과 자동 업데이트 상태를 함께 안내(자동 업데이트 꺼짐 상태면 `"현재 v2.1.17 최신 버전이에요."`만)
+- **🕊️ `"제비스"` 호출어 추가** — `voice_engine.WAKE_VARIANTS` 에 `"제비스"` · `"제비스야"` · `"제비스님"` · `"제비스아"` · `"헤이 제비스"` · `"헤이제비스"` 추가 · `update_prompt._WAKE_RX` · `skills_router` 호출어 보정(`제비스|제비쓰`) · `voice_confirm` · `choice_popup` 접두 정규식에 반영 · `"제비"` 단독 · `"서비스"` · `"service"` · `"샤비스"` 는 계속 제외(일반 대화 오발동 0)
+- **🧷 무변경 보존** — HUD · 미니 구체 · 디자인 · 유튜브 뮤직 · 목소리 4번 · 듀얼 모니터 · 속도/AGC 수리는 v2.1.16 대비 버전 문자열 외 무변경
+- **📌 버전 2.1.17 통일** — `edition.json` · `jarvis_config.py` · `app/config.py` · `hud_data.py` · `hud_overlay.py` · `hud_web/*` · `settings_web/*` · README · 사용설명서 · 설치기(UTF-8 BOM + CRLF + PowerShell 파서 0 error) · `제작자-김승환` 표기 유지
+- **검증** — 소스·ZIP 압축 해제본 unittest 1,318개 OK(skipped 14) · pyflakes F821 0 · PowerShell 파서 0 error(4/4) · .bat 전수(지퍼 내 10파일 · 고유 9종) BOM 없음 + CRLF · v2.1.16 자동 업데이터 스테이징 E2E PASS · ZIP testzip() None · 218개 엔트리
+- **Windows 11 실기기 미검증 한계** — 실기기 음성 `"제비스"` 인식률 · 실제 Windows WebView2/HUD 렌더링 · 실제 자동 업데이트 적용(감지·스테이징·적용·롤백)은 Linux 유닛/해제본 검증 기준이므로 실기기 1회 확인 권장
 
 ### 파일 안내
 | 파일 | 설명 |
 |---|---|
-| `JARVIS_unified_v2.1.16.zip` | v2.1.16 단일 통합본 설치 파일 (압축 해제 후 원클릭 설치) |
+| `JARVIS_unified_v2.1.17.zip` | v2.1.17 단일 통합본 설치 파일 (압축 해제 후 원클릭 설치) |
 | `latest.json` | 자동 업데이트가 읽는 최신 버전 정보 (버전 · 파일명 · SHA-256 · 크기) |
 
 ---
