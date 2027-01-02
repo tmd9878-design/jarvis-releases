@@ -6,24 +6,24 @@
 v2.0부터 개인용/배포용 구분 없이 **단일 통합본 하나**로 배포합니다.
 설치 파일(`JARVIS_unified_vX.Y.zip`)과 자동 업데이트 정보(`latest.json`)만 올라갑니다.
 
-## 최신 버전: v2.1.15 (듀얼 모니터 자유 이동 · 부팅 오류 깜빡임 · STT/음성 대화 수리)
+## 최신 버전: v2.1.16 (Firecrawl 무료·로컬 전환 · Browser-Use 선택 MCP)
 
-> ※ **v2.1.1 이상 → v2.1.15 자동 업데이트 정상**: 앱의 자동 업데이트(감지 → 다운로드 → SHA-256 검증 → 스테이징 → 적용 → 실패 시 롤백)로 v2.1.15까지 끝까지 진행됩니다.
+> ※ **v2.1.1 이상 → v2.1.16 자동 업데이트 정상**: 앱의 자동 업데이트(감지 → 다운로드 → SHA-256 검증 → 스테이징 → 적용 → 실패 시 롤백)로 v2.1.16까지 끝까지 진행됩니다.
 > **v1.5.x(개인용·배포용)** 는 이 릴리스의 **`bridge`** 매니페스트로 **단일 통합본**으로 1회 이사합니다(`data/` · 설정 · 기억 · 음성 무손실 보존 · 원본 유지 · `data/migration_v2.json` 1회 기록).
 
 ### 설치 방법
-1. 오른쪽 **Releases**에서 최신 `v2.1.15`을 엽니다.
-2. `JARVIS_unified_v2.1.15.zip`을 내려받아 압축을 풉니다.
+1. 오른쪽 **Releases**에서 최신 `v2.1.16`을 엽니다.
+2. `JARVIS_unified_v2.1.16.zip`을 내려받아 압축을 풉니다.
 3. 압축을 푼 폴더 안의 `원클릭_통합설치.bat`을 실행합니다.
 4. 화면에 나오는 안내를 그대로 따라가면 설치가 끝납니다.
    - `uv`, `Node.js`, `claude.cmd` 등 실행에 필요한 도구는 설치 과정에서 자동으로 준비됩니다.
    - 선택 API 키는 `Enter`로 건너뛸 수 있고, 꼭 필요한 키의 개수를 먼저 안내합니다.
    - 자세한 사용법은 폴더 안 `사용설명서.html`에 있습니다.
 
-> 압축을 풀 때 경로에 한글이 섞이지 않은 곳(예: `C:\\JARVIS`)을 권장합니다.
+> 압축을 풀 때 경로에 한글이 섞이지 않은 곳(예: `C:\JARVIS`)을 권장합니다.
 
 ### 예전 버전(v1.5.x · v2.1.1)에서 오시는 분들
-- **v2.1.1 이상 통합본**은 앱의 자동 업데이트로 v2.1.15까지 정상 적용됩니다(감지 → 다운로드 → SHA-256 검증 → 스테이징 → 적용 → 롤백).
+- **v2.1.1 이상 통합본**은 앱의 자동 업데이트로 v2.1.16까지 정상 적용됩니다(감지 → 다운로드 → SHA-256 검증 → 스테이징 → 적용 → 롤백).
 - **v1.5.x(개인용·배포용)** 에서 업데이트하면 단일 통합본으로 **한 번만** 이사합니다.
   기존 설치 폴더의 `data` · `pc_index.db` · `learned_commands.json` · DPAPI 금고 · 설정 · 고정 음원을 **무손실로 복사**합니다(원본 유지 · `data/migration_v2.json` 1회 기록).
 
@@ -38,25 +38,19 @@ v2.0부터 개인용/배포용 구분 없이 **단일 통합본 하나**로 배�
 - 업데이트해도 `data` · `outputs` · `logs` · 설정 · 기억 · 음성 파일은 그대로 보존됩니다.
 - 업데이트 확인은 이 저장소의 공개된 `latest.json`만 읽으며, 로그인 없이 동작합니다.
 
-### v2.1.15 변경 사항
-- **↔️ 듀얼/멀티 모니터 드래그 자유 이동** — HUD 창이 전체 가상 화면(음수 좌표 포함)을 덮어 미니 구체를 서브 모니터로 옮길 수 있습니다. 저장 좌표(`mini_orb_space: "virtual"`) · v2.1.14 저장값 100% 호환 · 서브 모니터 분리 시 주 모니터 왼쪽 아래로 안전 복귀
-- **🖥 풀 화면 HUD 는 미니가 놓인 모니터 한가운데** — 베젤에 쪼개지지 않음 · 단일 모니터는 v2.1.14와 1px도 다르지 않음 · 캔버스 해상도는 대상 모니터 기준(부하 동일)
-- **🔴 부팅 직후 `● 오류` → `● 대기` 깜빡임 수리** — 모델 로딩 중 정상 생략(`speaking_failed blocked`)은 `● 대기` 유지 · 진짜 TTS 실패만 3초 `● 오류` · 로딩 안내 문구 정정
-- **🎙 Whisper AGC 과증폭 정상화** — 0.18 미만의 작은 목소리만 목표 0.45 · 최대 3배 · 정상 음성(0.18~0.9)은 원음 그대로
-- **🗣 호출어 오인식 보강** — `아비스`·`사비스`·`좌비스`·`jabis` 변형 + 호출어 대기 초경량 hotwords(`자비스, Jarvis`) · 일반 대화 100문장 오발동 0
-- **🧹 `아니다 유튜브 들어가지고` → 즉시 유튜브** — 끝맺음 오인식(`들어가지고` 등) · 앞 군말 정리 → AI 호출 0회 `web_open(유튜브)`
-- **⏹ 대화 종료 판정** — `야 괜찮아?` · `응 괜찮아` · `딱히 없어` · `더 필요한 거 없어` → 조용히 `● 대기` (뒤에 명령·질문이 이어지면 계속 처리)
-- **🔇 무료 백업 AI(NVIDIA NIM 포함) 영어·장문 폭주 차단** — 음성 대화는 한국어 1~2문장(120자) 상한 강제 · 한글 없는 영문 응답은 짧은 한국어 안내로 대체
-- **🎮 메이플·롤 오인식 보정** — `웨이플/레이플/내이플/매이플/페이플` → `메이플` → `MapleStory.exe` · 롤·리그오브레전드·라이엇 즉시 실행 · hotwords 보강
-- **🏠 스마트 홈 환각 차단 가드** — 스마트 홈 미연결 명시 + 불분명한 `<대상> 켜줘/꺼줘`는 AI 호출 0회로 "잘 못 들었어요. 어떤 걸 켤까요?" 되묻기
-- **버전 2.1.15 통일** — `edition.json` · `jarvis_config.py` · `app/config.py` · `hud_data.py` · `hud_overlay.py` · `hud_web/*` · `settings_web/*` · README · 사용설명서 · 설치기(UTF-8 BOM + CRLF + PowerShell 파서 0 error)
-- **검증** — 소스·ZIP 압축 해제본 unittest 1252개 OK(skipped 14) · pyflakes F821 0 · PowerShell 파서 0 error · Playwright 3840×1080 듀얼 캡처 2종 · v2.1.14 자동 업데이터 스테이징 E2E PASS
-- **Windows 11 실기기 확인 필요** — 실제 서로 다른 DPI 배율 듀얼 모니터 · EnumDisplayMonitors 실호출 · 실제 드래그 GPU 부하 · 실기기 마이크 인식률
+### v2.1.16 변경 사항
+- **🔥 Firecrawl 무료·로컬 전환** — Firecrawl 을 유료 전용 키에서 **무료 한도 키**(`FREE_QUOTA_SEARCH_KEYS = exa·tavily·firecrawl` · 월 1,000크레딧 무료)로 이동했습니다. 설정 카드 태그는 `Firecrawl (선택 · 월 1,000크레딧 무료 / 키 없음·로컬 지원)`, 배지는 `Firecrawl (선택 · 월 1,000크레딧 무료)`입니다. 키가 없어도 ① **로컬 무료 서버**(`FIRECRAWL_API_URL` 우선 · 없으면 `127.0.0.1:3002` 자동 감지) ② **원격 키 없는 무료 MCP**(`https://mcp.firecrawl.dev/v2/mcp` · scrape/search/parse · 요청 제한 있음 · `JARVIS_FIRECRAWL_MCP_FREE=1` opt-in)로 검색하고, `FIRECRAWL_API_KEY` 가 있으면 공식 `https://api.firecrawl.dev/v2/search` 로 검색합니다
+- **🔑 설정창 Firecrawl API Key 입력·삭제·무료 발급 버튼** — 키는 `data/config.json` 과 `~/.aigroup_search.env` 에 공유 저장(•••• 마스킹) · `app/core/key_auto_link.py` 가 `~/.aigroup_free.env` 의 `FIRECRAWL_API_KEY`(`fc-` 접두사)도 자동 인식
+- **🤖 Browser-Use MCP 선택 연동** — `install_claude_plugins.py` 에 `browser-use` 를 `optional=True` · `default_install=False` · `requires=('uvx',)` 로 등록 · 공식 명령 `claude mcp add --scope user browser-use -- uvx --from browser-use==1.0.12 browser-use --cli-mcp` · `uv/uvx` 없는 PC 는 자동 건너뜀 · 클라우드 유료 키(`BROWSER_USE_API_KEY`) 불필요 · 로컬 Chrome 연결(`chrome://inspect/#remote-debugging`) 안내만 표시 · 플러그인 29종(기본 22 + 선택/제외 7) · 배선 감사 등록 46 · 배선 46 · 미배선 0
+- **🧷 무변경 보존** — HUD · 미니 구체 · 디자인 · 유튜브 뮤직 · 목소리 4번 · 듀얼 모니터 · 속도/AGC 수리는 v2.1.15 대비 버전 문자열 외 무변경
+- **버전 2.1.16 통일** — `edition.json` · `jarvis_config.py` · `app/config.py` · `hud_data.py` · `hud_overlay.py` · `hud_web/*` · `settings_web/*` · README · 사용설명서 · 설치기(UTF-8 BOM + CRLF + PowerShell 파서 0 error)
+- **검증** — 소스·ZIP 압축 해제본 unittest 1,286개 OK(skipped 14) · pyflakes F821 0 · PowerShell 파서 0 error(4/4) · Playwright Chromium 캡처 2종 · v2.1.15 자동 업데이터 스테이징 E2E PASS · ZIP testzip() None · 217개 엔트리
+- **Windows 11 실기기 확인 필요** — 실제 Windows WebView2 렌더링 · MCP 실등록(uv/uvx 설치 환경) · Firecrawl 라이브 통신 · PowerShell 설치기 실기 실행
 
 ### 파일 안내
 | 파일 | 설명 |
 |---|---|
-| `JARVIS_unified_v2.1.15.zip` | v2.1.15 단일 통합본 설치 파일 (압축 해제 후 원클릭 설치) |
+| `JARVIS_unified_v2.1.16.zip` | v2.1.16 단일 통합본 설치 파일 (압축 해제 후 원클릭 설치) |
 | `latest.json` | 자동 업데이트가 읽는 최신 버전 정보 (버전 · 파일명 · SHA-256 · 크기) |
 
 ---
